@@ -1,0 +1,5 @@
+{
+  "_comment": "Example numbers only. Copy the current prices from your provider's pricing page.",
+  "my-large-model": {"input": 3.0, "output": 15.0, "cached_input": 0.3},
+  "my-small-model": {"input": 1.0, "output": 5.0, "cached_input": 0.1}
+}

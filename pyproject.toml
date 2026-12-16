@@ -1,0 +1,37 @@
+[project]
+name = "llmbudget"
+version = "0.1.0"
+description = "Track token usage and cost of LLM API calls, and stop before you overspend."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "ben" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["llm", "tokens", "cost", "budget", "openai", "anthropic"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+    "Intended Audience :: Developers",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.8", "mypy>=1.13"]
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q --cov=llmbudget --cov-report=term-missing"
+testpaths = ["tests"]

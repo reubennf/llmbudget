@@ -1,0 +1,19 @@
+name: Release
+
+# Publishes to PyPI when you push a tag like v0.1.0.
+# Set up a "trusted publisher" for this repo on pypi.org first; no API token is needed.
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv build
+      - run: uv publish --trusted-publishing always
