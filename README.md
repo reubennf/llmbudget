@@ -45,6 +45,7 @@ budget = Budget(prices, limit=2.00)
 
 client = Anthropic()
 
+
 @budget.track("claude-haiku-5-5", tag="summarize")
 def summarize(text: str):
     return client.messages.create(
@@ -53,8 +54,9 @@ def summarize(text: str):
         messages=[{"role": "user", "content": f"Summarize:\n\n{text}"}],
     )
 
+
 for doc in documents:
-    summarize(doc)          # raises BudgetExceeded once $2.00 is spent
+    summarize(doc)  # raises BudgetExceeded once $2.00 is spent
 
 print(budget.report())
 ```
